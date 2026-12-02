@@ -35,8 +35,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid #c76323; outline-offs
 .author { font: bold clamp(1.25rem, 2vw, 1.62rem)/1.2 var(--serif); letter-spacing: -.055em; color: var(--ink); text-decoration: none; }
 footer a { color: inherit; text-decoration: none; }
 footer a:hover { text-decoration: underline; }
-.hero { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(18rem, .92fr); gap: clamp(2rem, 5vw, 5.2rem); align-items: center; padding-block: clamp(3rem, 5.6vw, 5.5rem) clamp(3rem, 5vw, 4.7rem); }
-.kicker, .chart-kicker { font: 650 .76rem/1.5 var(--mono); text-transform: uppercase; letter-spacing: .10em; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(18rem, .92fr); gap: clamp(2rem, 5vw, 5.2rem); align-items: start; padding-block: clamp(3rem, 5.6vw, 5.5rem) clamp(3rem, 5vw, 4.7rem); }
+.kicker { font: 650 .76rem/1.5 var(--mono); text-transform: uppercase; letter-spacing: .10em; }
 .kicker { margin: 0 0 1.4rem; color: var(--teal); }
 .kicker span { padding: 0 .38em; opacity: .65; }
 h1, h2, p, figure { margin: 0; }
@@ -47,35 +47,69 @@ h1 em { color: var(--teal); }
 .lead { font: normal clamp(1.16rem, 1.55vw, 1.44rem)/1.55 var(--serif); max-width: 44rem; color: #2e423e; }
 sup { line-height: 0; }
 .ref { font: 600 .72rem/1.2 var(--sans); text-decoration: none; }
-.replay { background-color: #183c37; color: #f4f5e9; padding: clamp(1.25rem, 2.7vw, 2.45rem); border-radius: .35rem; width: 100%; border-top: .3rem solid #96cba5; }
-.chart-top { margin-bottom: .8rem; }
-.chart-kicker { color: #acd6bc; }
-.replay h2 { font: 500 clamp(1.8rem, 2.8vw, 2.55rem)/1.07 var(--serif); letter-spacing: -.045em; }
-.controls { display: grid; grid-template-columns: 1fr 1fr; margin-top: 1.35rem; padding: .21rem; border: 1px solid #76928b; border-radius: .27rem; }
-.controls[hidden] { display: none; }
-button { font: 550 .9rem/1.35 var(--sans); color: #ecf2e8; cursor: pointer; }
-.controls button { padding: .55rem .15rem; border-radius: .12rem; border: 0; background: transparent; }
-.controls button[aria-pressed=true] { background: #deecd9; color: #183c37; }
-.controls button[aria-pressed=false]:hover { background: #2b524b; }
-.matrix { display: grid; gap: .55rem; margin: 1.45rem 0; }
-.trial-row { display: grid; grid-template-columns: 3.1rem repeat(4, minmax(0, 1fr)); align-items: center; gap: clamp(.28rem, .7vw, .6rem); }
-.model { font: 550 .91rem/1.2 var(--mono); }
-.trial { display: grid; place-items: center; height: clamp(2.3rem, 4vw, 3.6rem); border-radius: .15rem; border: 1px solid; }
-.trial.pass { background: #c5e4be; border-color: #c5e4be; color: #153c30; }
-.trial.fail { background: #294a44; border-color: #5c766e; color: #e6b8a9; }
-.pass::before { content: ""; display: inline-block; width: .93em; height: .52em; border-left: 2px solid; border-bottom: 2px solid; transform: translateY(-.1em) rotate(-45deg); }
-.fail::before, .fail::after { content: ""; position: absolute; width: .85em; height: 2px; background: currentColor; transform: rotate(45deg); }
-.fail::after { transform: rotate(-45deg); }
-.fail { position: relative; }
-.chart-result { border-top: 1px solid #638079; padding-top: 1rem; display: flex; gap: .55rem; align-items: baseline; color: #d1e0d4; }
-.chart-result strong { font: 500 clamp(2.3rem, 3.1vw, 3rem)/1 var(--serif); letter-spacing: -.05em; color: #ebf5e6; font-variant-numeric: lining-nums tabular-nums; }
-.replay figcaption { margin-top: .6rem; color: #dae5db; font-size: .93rem; line-height: 1.5; }
-.legend { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-top: 1.3rem; font-size: .82rem; color: #e0ebe0; }
-.legend span { display: inline-flex; gap: .25rem; align-items: center; }
-.mini { display: grid; place-items: center; width: 1rem; height: 1rem; font-size: .79rem; }
-.mini.pass { color: #bce0b7; }
-.mini.fail { color: #e6b8a9; }
-.legend a { margin-left: auto; color: inherit; }
+.replay {
+  --replay-rule: #bccabf;
+  background: #f2f4ef;
+  color: var(--ink);
+  border-block: 2px solid #384e43;
+  padding: clamp(1rem, 2vw, 1.8rem);
+  width: 100%;
+  min-width: 0;
+  container: replay / inline-size;
+}
+.replay-topline { color: var(--muted); font: 600 .78rem/1.4 var(--sans); letter-spacing: .07em; text-transform: uppercase; }
+.replay h2 { max-width: 15em; margin: .52rem 0 1.35rem; font: 500 clamp(1.75rem, 2.5vw, 2.3rem)/1.06 var(--serif); letter-spacing: -.045em; text-wrap: balance; }
+.replay table { border-collapse: collapse; width: 100%; font-variant-numeric: lining-nums tabular-nums; }
+.replay th, .replay td { text-align: start; vertical-align: middle; }
+.replay-score { table-layout: fixed; }
+.replay-score col:first-child { width: 30%; }
+.replay-score col:last-child { background: #e1ebdf; }
+.replay-score th, .replay-score td { padding: .64rem .45rem; }
+.replay-score tr > :first-child { padding-inline-start: 0; }
+.replay-score thead th { color: var(--muted); font: 600 .84rem/1.3 var(--sans); border-bottom: 1px solid var(--replay-rule); }
+.replay-score thead th:last-child { color: var(--teal); }
+.replay-score tbody th { font: 600 .93rem/1.4 var(--sans); }
+.replay-score .overall th { color: var(--muted); font-weight: 450; }
+.replay-score .overall td { line-height: 1; white-space: nowrap; padding-block: .75rem; }
+.big-count { font: 500 2.55rem/.95 var(--serif); letter-spacing: -.055em; }
+.denom { margin-left: .15rem; font: 450 .90rem var(--sans); color: var(--muted); }
+.replay-score tbody tr { border-bottom: 1px solid var(--replay-rule); }
+.replay-score tbody tr:last-child { border-bottom: 0; }
+.replay-score td:last-child { color: var(--teal); }
+.count { display: block; font-size: .94rem; line-height: 1.25; }
+.replay-score td:last-child .count { font-weight: 650; }
+.trial-marks { display: flex; gap: .18rem; margin-top: .34rem; }
+.trial-marks i { width: .72rem; height: .37rem; border: 1px solid #7b8e83; border-radius: 1px; }
+.trial-marks .passed { background: var(--teal); border-color: var(--teal); }
+.replay-method { margin: 1rem 0 .62rem; font: .93rem/1.5 var(--sans); color: #3b4e45; }
+.replay details { border-top: 1px solid var(--replay-rule); }
+.replay summary { width: fit-content; max-width: 100%; cursor: pointer; color: var(--teal); font: 600 .88rem/1.4 var(--sans); padding-block: .7rem; }
+.replay summary::marker { font-size: .8em; }
+.replay summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+.replay summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.replay-records { font: .84rem/1.4 var(--sans); }
+.replay-records caption { text-align: start; padding: .15rem 0 .55rem; color: var(--muted); }
+.replay-records :is(th, td) { padding: .35rem .18rem; border-bottom: 1px solid var(--replay-rule); }
+.replay-records thead th { font-weight: 650; color: var(--muted); }
+.replay-records tbody th { font-weight: 500; }
+.replay-records code { font: .81rem var(--mono); }
+.replay-records .new-pass { color: var(--teal); font-weight: 700; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@container replay (min-width: 22rem) {
+  .replay-score th, .replay-score td { padding-inline: .85rem; }
+  .replay-score .overall td { padding-block: 1rem; }
+  .big-count { font-size: 3.45rem; }
+  .trial-marks i { width: 1.02rem; }
+}
+@container replay (max-width: 15rem) {
+  .replay table { overflow-wrap: anywhere; }
+  .replay-score th, .replay-score td { padding-inline: .2rem; }
+  .denom { display: block; margin: .2rem 0 0; }
+}
+@media (forced-colors: active) {
+  .trial-marks i { border-color: CanvasText; }
+  .trial-marks .passed { border: .18rem solid CanvasText; }
+}
 .reading { border-top: 1px solid var(--line); padding-block: clamp(2rem, 4vw, 3.5rem); }
 .prose { max-width: 43rem; margin-inline: auto; }
 .prose h2 { font: 500 clamp(1.85rem, 3.4vw, 2.9rem)/1.08 var(--serif); letter-spacing: -.045em; text-wrap: balance; margin-bottom: 1.25rem; }
@@ -106,11 +140,12 @@ footer nav { display: flex; flex-wrap: wrap; gap: 1rem; }
 }
 @media print {
   .wrap { width: 100%; }
-  .controls, .skip, footer, .legend { display: none !important; }
+  .skip, footer { display: none !important; }
   .hero, .reading { display: block; padding-block: 1.5rem; }
   h1 { font-size: 32pt; }
   .lead, .prose p { font-size: 11.5pt; }
-  .replay { display: none; }
+  .replay { display: block; margin-top: 1rem; max-width: 32rem; background: white; break-inside: avoid; }
+  .replay details { display: none; }
   .prose h2 { break-after: avoid; font-size: 19pt; }
   .prose section + section { margin-top: 1.5rem; }
   a { color: inherit; }
@@ -131,16 +166,33 @@ footer nav { display: flex; flex-wrap: wrap; gap: 1rem; }
 <p class="dateline">By Aaron Schneider <span>·</span> <time datetime="2026-12-02">December 2, 2026</time></p>
 <p class="lead">On November 6, a reviewer took eight failed AI submissions and graded them again. The agents got no hints, made no new calculations, and submitted no corrections. The reviewer changed how the answer key treated five measurements. Three submissions passed. <sup><a class="ref" href="#source-1" aria-label="Source 1">[1]</a></sup></p>
 </div>
-<figure class="replay" aria-labelledby="replay-title">
-<div class="chart-top"><span class="chart-kicker">November 6 replay</span></div>
-<h2 id="replay-title">Eight saved submissions</h2>
-<div class="controls" role="group" aria-label="Select the answer key" hidden>
-<button type="button" data-key="original" aria-pressed="false">Original key</button><button type="button" data-key="replay" aria-pressed="true">Replay key</button>
-</div>
-<div class="matrix"><div class="trial-row"><span class="model">Opus</span><span class="trial fail" data-replay="fail" data-name="Opus trial 9b767617" role="img" aria-label="Opus trial 9b767617, fail" title="Opus trial 9b767617, fail"></span><span class="trial pass" data-replay="pass" data-name="Opus trial d33ed06a" role="img" aria-label="Opus trial d33ed06a, pass" title="Opus trial d33ed06a, pass"></span><span class="trial fail" data-replay="fail" data-name="Opus trial 8fae9844" role="img" aria-label="Opus trial 8fae9844, fail" title="Opus trial 8fae9844, fail"></span><span class="trial fail" data-replay="fail" data-name="Opus trial 0225d3ec" role="img" aria-label="Opus trial 0225d3ec, fail" title="Opus trial 0225d3ec, fail"></span></div><div class="trial-row"><span class="model">Astra</span><span class="trial fail" data-replay="fail" data-name="Astra trial 4184c51b" role="img" aria-label="Astra trial 4184c51b, fail" title="Astra trial 4184c51b, fail"></span><span class="trial pass" data-replay="pass" data-name="Astra trial 44c1e986" role="img" aria-label="Astra trial 44c1e986, pass" title="Astra trial 44c1e986, pass"></span><span class="trial pass" data-replay="pass" data-name="Astra trial 62864acc" role="img" aria-label="Astra trial 62864acc, pass" title="Astra trial 62864acc, pass"></span><span class="trial fail" data-replay="fail" data-name="Astra trial 29dfb1a0" role="img" aria-label="Astra trial 29dfb1a0, fail" title="Astra trial 29dfb1a0, fail"></span></div></div>
-<div class="chart-result" aria-live="polite"><strong id="ratio">3 / 8</strong> <span>passed</span></div>
-<figcaption>All eight originally failed. Making five measurements optional changed three verdicts.</figcaption>
-<div class="legend"><span><i class="mini pass" aria-hidden="true"></i>Pass</span><span><i class="mini fail" aria-hidden="true"></i>Fail</span><a href="#source-1">Replay record</a></div>
+<figure class="replay" id="november-replay" aria-labelledby="replay-title">
+<figcaption><p class="replay-topline"><time datetime="2026-11-06">November 6</time> replay</p>
+<h2 id="replay-title">Eight submissions, graded twice</h2></figcaption>
+<table class="replay-score">
+<caption class="visually-hidden">Number of saved submissions that passed under each answer key</caption>
+<colgroup><col><col><col></colgroup>
+<thead><tr><th scope="col">Passes</th><th scope="col">Original key</th><th scope="col">Replay key</th></tr></thead>
+<tbody>
+<tr class="overall"><th scope="row">All models</th><td><span class="big-count">0</span> <span class="denom">of 8</span></td><td><span class="big-count">3</span> <span class="denom">of 8</span></td></tr>
+<tr><th scope="row">Opus</th><td><span class="count">0 of 4</span><span class="trial-marks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></td><td><span class="count">1 of 4</span><span class="trial-marks" aria-hidden="true"><i></i><i class="passed"></i><i></i><i></i></span></td></tr>
+<tr><th scope="row">Astra</th><td><span class="count">0 of 4</span><span class="trial-marks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></td><td><span class="count">2 of 4</span><span class="trial-marks" aria-hidden="true"><i></i><i class="passed"></i><i class="passed"></i><i></i></span></td></tr>
+</tbody></table>
+<p class="replay-method">The replay key made five Go/No-Go measurements optional. <sup><a class="ref" href="https://github.com/harbor-framework/terminal-bench-science/pull/1513#issuecomment-6683966909" aria-label="Read the original November 6 replay record">[1]</a></sup></p>
+<details><summary>View all eight trials</summary>
+<table class="replay-records"><caption>All eight originally failed.</caption>
+<thead><tr><th scope="col">Model</th><th scope="col">Trial ID suffix</th><th scope="col">Replay verdict</th></tr></thead>
+<tbody>
+<tr><td>Opus</td><th scope="row"><code>9b767617</code></th><td>Fail</td></tr>
+<tr><td>Astra</td><th scope="row"><code>4184c51b</code></th><td>Fail</td></tr>
+<tr><td>Opus</td><th scope="row"><code>d33ed06a</code></th><td class="new-pass">Pass</td></tr>
+<tr><td>Opus</td><th scope="row"><code>8fae9844</code></th><td>Fail</td></tr>
+<tr><td>Opus</td><th scope="row"><code>0225d3ec</code></th><td>Fail</td></tr>
+<tr><td>Astra</td><th scope="row"><code>44c1e986</code></th><td class="new-pass">Pass</td></tr>
+<tr><td>Astra</td><th scope="row"><code>62864acc</code></th><td class="new-pass">Pass</td></tr>
+<tr><td>Astra</td><th scope="row"><code>29dfb1a0</code></th><td>Fail</td></tr>
+</tbody></table>
+</details>
 </figure>
 </header>
 <div class="reading wrap">
@@ -167,31 +219,4 @@ footer nav { display: flex; flex-wrap: wrap; gap: 1rem; }
 </article>
 </main>
 <footer class="wrap"><span>Aaron Schneider</span><nav aria-label="Article resources"><a href="article.md" download>Download Markdown</a><a href="#top">Back to top</a></nav></footer>
-<script>const controls = document.querySelector('.controls');
-const buttons = [...controls.querySelectorAll('button')];
-const trials = [...document.querySelectorAll('.trial')];
-const ratio = document.querySelector('#ratio');
-
-function showKey(key) {
-  let passed = 0;
-  for (const trial of trials) {
-    const status = key === 'replay' ? trial.dataset.replay : 'fail';
-    const pass = status === 'pass';
-    passed += Number(pass);
-    trial.classList.toggle('pass', pass);
-    trial.classList.toggle('fail', !pass);
-    const label = trial.dataset.name + ', ' + status;
-    trial.setAttribute('aria-label', label);
-    trial.title = label;
-  }
-  ratio.textContent = passed + ' / ' + trials.length;
-  for (const button of buttons) {
-    button.setAttribute('aria-pressed', String(button.dataset.key === key));
-  }
-}
-for (const button of buttons) {
-  button.addEventListener('click', () => showKey(button.dataset.key));
-}
-controls.hidden = false;
-</script>
 </body></html>
