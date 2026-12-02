@@ -48,8 +48,12 @@ h1 em { color: var(--teal); }
 sup { line-height: 0; }
 .ref { font: 600 .72rem/1.2 var(--sans); text-decoration: none; }
 .replay {
-  --replay-rule: #bccabf;
-  background: #f2f4ef;
+  --replay-rule: #c5cdc5;
+  --pass-ink: #175b3d;
+  --pass-tint: #e7f2e9;
+  --fail-ink: #8b342f;
+  --fail-tint: #f7e9e6;
+  background: #f5f5f1;
   color: var(--ink);
   border-block: 2px solid #384e43;
   padding: clamp(1rem, 2vw, 1.8rem);
@@ -62,25 +66,24 @@ sup { line-height: 0; }
 .replay table { border-collapse: collapse; width: 100%; font-variant-numeric: lining-nums tabular-nums; }
 .replay th, .replay td { text-align: start; vertical-align: middle; }
 .replay-score { table-layout: fixed; }
-.replay-score col:first-child { width: 30%; }
-.replay-score col:last-child { background: #e1ebdf; }
-.replay-score th, .replay-score td { padding: .64rem .45rem; }
+.replay-score col:first-child { width: 38%; }
+.replay-score :is(th, td) { padding: .5rem .25rem; border-bottom: 1px solid var(--replay-rule); }
 .replay-score tr > :first-child { padding-inline-start: 0; }
-.replay-score thead th { color: var(--muted); font: 600 .84rem/1.3 var(--sans); border-bottom: 1px solid var(--replay-rule); }
-.replay-score thead th:last-child { color: var(--teal); }
-.replay-score tbody th { font: 600 .93rem/1.4 var(--sans); }
-.replay-score .overall th { color: var(--muted); font-weight: 450; }
-.replay-score .overall td { line-height: 1; white-space: nowrap; padding-block: .75rem; }
-.big-count { font: 500 2.55rem/.95 var(--serif); letter-spacing: -.055em; }
-.denom { margin-left: .15rem; font: 450 .90rem var(--sans); color: var(--muted); }
-.replay-score tbody tr { border-bottom: 1px solid var(--replay-rule); }
-.replay-score tbody tr:last-child { border-bottom: 0; }
-.replay-score td:last-child { color: var(--teal); }
-.count { display: block; font-size: .94rem; line-height: 1.25; }
-.replay-score td:last-child .count { font-weight: 650; }
-.trial-marks { display: flex; gap: .18rem; margin-top: .34rem; }
-.trial-marks i { width: .72rem; height: .37rem; border: 1px solid #7b8e83; border-radius: 1px; }
-.trial-marks .passed { background: var(--teal); border-color: var(--teal); }
+.replay-score thead th { color: var(--muted); font: 600 .85rem/1.3 var(--sans); }
+.replay-score tr > :not(:first-child) { text-align: center; }
+.replay-score td { font: 500 1.62rem/1 var(--serif); }
+.replay-score td:last-child { font-weight: 700; }
+.verdict { display: inline-flex; align-items: baseline; gap: .28em; font: 650 .91rem/1.35 var(--sans); }
+.passed { --verdict-ink: var(--pass-ink); --verdict-tint: var(--pass-tint); }
+.failed { --verdict-ink: var(--fail-ink); --verdict-tint: var(--fail-tint); }
+.verdict, .trial-mark { color: var(--verdict-ink); }
+.verdict > span { font-weight: 750; }
+.model-results { margin: 1rem 0 0; padding: 0; list-style: none; }
+.model-results li { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .55rem; padding-block: .22rem; }
+.model-results strong { flex: 1; font-size: .94rem; }
+.model-count { color: var(--muted); font-size: .86rem; font-variant-numeric: tabular-nums; }
+.trial-marks { display: inline-flex; align-items: center; gap: .15rem; }
+.trial-mark { display: inline-grid; place-items: center; background: var(--verdict-tint); border-radius: .16rem; width: 1.18rem; height: 1.18rem; font: 700 .83rem/1 var(--sans); }
 .replay-method { margin: 1rem 0 .62rem; font: .93rem/1.5 var(--sans); color: #3b4e45; }
 .replay details { border-top: 1px solid var(--replay-rule); }
 .replay summary { width: fit-content; max-width: 100%; cursor: pointer; color: var(--teal); font: 600 .88rem/1.4 var(--sans); padding-block: .7rem; }
@@ -88,27 +91,21 @@ sup { line-height: 0; }
 .replay summary:hover { text-decoration: underline; text-underline-offset: .2em; }
 .replay summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .replay-records { font: .84rem/1.4 var(--sans); }
-.replay-records caption { text-align: start; padding: .15rem 0 .55rem; color: var(--muted); }
-.replay-records :is(th, td) { padding: .35rem .18rem; border-bottom: 1px solid var(--replay-rule); }
-.replay-records thead th { font-weight: 650; color: var(--muted); }
-.replay-records tbody th { font-weight: 500; }
-.replay-records code { font: .81rem var(--mono); }
-.replay-records .new-pass { color: var(--teal); font-weight: 700; }
+.replay-records { table-layout: fixed; }
+.replay-records col:first-child { width: 34%; }
+.replay-records :is(th, td) { padding: .48rem .18rem; border-bottom: 1px solid var(--replay-rule); vertical-align: top; overflow-wrap: break-word; }
+.replay-records thead th { font-weight: 600; color: var(--muted); }
+.replay-records tbody th { font-weight: 550; }
+.replay-records .submission-date { font-size: .84rem; padding-block: .95rem .28rem; border: 0; color: var(--muted); }
+.record-reason { display: block; margin-top: .17rem; color: var(--muted); font-size: .86rem; line-height: 1.42; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @container replay (min-width: 22rem) {
-  .replay-score th, .replay-score td { padding-inline: .85rem; }
-  .replay-score .overall td { padding-block: 1rem; }
-  .big-count { font-size: 3.45rem; }
-  .trial-marks i { width: 1.02rem; }
+  .replay-score td { font-size: 2.25rem; }
+  .trial-mark { width: 1.36rem; height: 1.36rem; }
 }
 @container replay (max-width: 15rem) {
   .replay table { overflow-wrap: anywhere; }
-  .replay-score th, .replay-score td { padding-inline: .2rem; }
-  .denom { display: block; margin: .2rem 0 0; }
-}
-@media (forced-colors: active) {
-  .trial-marks i { border-color: CanvasText; }
-  .trial-marks .passed { border: .18rem solid CanvasText; }
+  .model-results strong { flex-basis: 100%; }
 }
 .reading { border-top: 1px solid var(--line); padding-block: clamp(2rem, 4vw, 3.5rem); }
 .prose { max-width: 43rem; margin-inline: auto; }
@@ -167,31 +164,39 @@ footer nav { display: flex; flex-wrap: wrap; gap: 1rem; }
 <p class="lead">On November 6, a reviewer took eight failed AI submissions and graded them again. The agents got no hints, made no new calculations, and submitted no corrections. The reviewer changed how the answer key treated five measurements. Three submissions passed. <sup><a class="ref" href="#source-1" aria-label="Source 1">[1]</a></sup></p>
 </div>
 <figure class="replay" id="november-replay" aria-labelledby="replay-title">
-<figcaption><p class="replay-topline"><time datetime="2026-11-06">November 6</time> replay</p>
+<figcaption><p class="replay-topline"><time datetime="2026-11-06">November 6</time> regrade</p>
 <h2 id="replay-title">Eight submissions, graded twice</h2></figcaption>
 <table class="replay-score">
-<caption class="visually-hidden">Number of saved submissions that passed under each answer key</caption>
+<caption class="visually-hidden">Verdicts for the same eight submissions before and after regrading</caption>
 <colgroup><col><col><col></colgroup>
-<thead><tr><th scope="col">Passes</th><th scope="col">Original key</th><th scope="col">Replay key</th></tr></thead>
+<thead><tr><th scope="col">Verdict</th><th scope="col">Original grading</th><th scope="col">Regrade</th></tr></thead>
 <tbody>
-<tr class="overall"><th scope="row">All models</th><td><span class="big-count">0</span> <span class="denom">of 8</span></td><td><span class="big-count">3</span> <span class="denom">of 8</span></td></tr>
-<tr><th scope="row">Opus</th><td><span class="count">0 of 4</span><span class="trial-marks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></td><td><span class="count">1 of 4</span><span class="trial-marks" aria-hidden="true"><i></i><i class="passed"></i><i></i><i></i></span></td></tr>
-<tr><th scope="row">Astra</th><td><span class="count">0 of 4</span><span class="trial-marks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></td><td><span class="count">2 of 4</span><span class="trial-marks" aria-hidden="true"><i></i><i class="passed"></i><i class="passed"></i><i></i></span></td></tr>
+<tr><th scope="row"><span class="verdict passed"><span aria-hidden="true">✓</span> Passed</span></th><td>0</td><td>3</td></tr>
+<tr><th scope="row"><span class="verdict failed"><span aria-hidden="true">×</span> Failed</span></th><td>8</td><td>5</td></tr>
 </tbody></table>
-<p class="replay-method">The replay key made five Go/No-Go measurements optional. <sup><a class="ref" href="https://github.com/harbor-framework/terminal-bench-science/pull/1513#issuecomment-6683966909" aria-label="Read the original November 6 replay record">[1]</a></sup></p>
-<details><summary>View all eight trials</summary>
-<table class="replay-records"><caption>All eight originally failed.</caption>
-<thead><tr><th scope="col">Model</th><th scope="col">Trial ID suffix</th><th scope="col">Replay verdict</th></tr></thead>
-<tbody>
-<tr><td>Opus</td><th scope="row"><code>9b767617</code></th><td>Fail</td></tr>
-<tr><td>Astra</td><th scope="row"><code>4184c51b</code></th><td>Fail</td></tr>
-<tr><td>Opus</td><th scope="row"><code>d33ed06a</code></th><td class="new-pass">Pass</td></tr>
-<tr><td>Opus</td><th scope="row"><code>8fae9844</code></th><td>Fail</td></tr>
-<tr><td>Opus</td><th scope="row"><code>0225d3ec</code></th><td>Fail</td></tr>
-<tr><td>Astra</td><th scope="row"><code>44c1e986</code></th><td class="new-pass">Pass</td></tr>
-<tr><td>Astra</td><th scope="row"><code>62864acc</code></th><td class="new-pass">Pass</td></tr>
-<tr><td>Astra</td><th scope="row"><code>29dfb1a0</code></th><td>Fail</td></tr>
-</tbody></table>
+<ul class="model-results" aria-label="Passes by model after regrading">
+<li><strong>Opus</strong><span class="model-count">1 of 4 passed</span><span class="trial-marks" aria-hidden="true"><span class="trial-mark failed">×</span><span class="trial-mark passed">✓</span><span class="trial-mark failed">×</span><span class="trial-mark failed">×</span></span></li>
+<li><strong>Astra</strong><span class="model-count">2 of 4 passed</span><span class="trial-marks" aria-hidden="true"><span class="trial-mark failed">×</span><span class="trial-mark passed">✓</span><span class="trial-mark passed">✓</span><span class="trial-mark failed">×</span></span></li>
+</ul>
+<p class="replay-method">For this regrade, the reviewer made five Go/No-Go measurements optional and scored the same answers again. <sup><a class="ref" href="https://github.com/harbor-framework/terminal-bench-science/pull/1513#issuecomment-6683966909" aria-label="Read the November 6 regrading record">[1]</a></sup></p>
+<details><summary>See all eight results</summary>
+<table class="replay-records">
+<caption class="visually-hidden">Results by submission date and model. All eight originally failed.</caption>
+<colgroup><col><col></colgroup>
+<thead><tr><th scope="col">Submission</th><th scope="col">After regrading</th></tr></thead>
+<tbody><tr><th class="submission-date" colspan="2" scope="rowgroup">Submitted <time datetime="2026-11-05">November 5</time></th></tr>
+<tr><th scope="row">Opus</th><td><span class="verdict failed"><span aria-hidden="true">×</span> Still failed</span><span class="record-reason">Omitted three reaction times and included two scores outside the task.</span></td></tr>
+<tr><th scope="row">Astra</th><td><span class="verdict failed"><span aria-hidden="true">×</span> Still failed</span><span class="record-reason">Included trail-making errors and a strategy score outside the task.</span></td></tr>
+</tbody>
+<tbody><tr><th class="submission-date" colspan="2" scope="rowgroup">Submitted <time datetime="2026-11-06">November 6</time></th></tr>
+<tr><th scope="row">Opus, run 1</th><td><span class="verdict passed"><span aria-hidden="true">✓</span> Now passed</span></td></tr>
+<tr><th scope="row">Opus, run 2</th><td><span class="verdict failed"><span aria-hidden="true">×</span> Still failed</span><span class="record-reason">Omitted a reaction time reported in the Porter study.</span></td></tr>
+<tr><th scope="row">Opus, run 3</th><td><span class="verdict failed"><span aria-hidden="true">×</span> Still failed</span><span class="record-reason">Omitted a reaction time reported in the Porter study.</span></td></tr>
+<tr><th scope="row">Astra, run 1</th><td><span class="verdict passed"><span aria-hidden="true">✓</span> Now passed</span></td></tr>
+<tr><th scope="row">Astra, run 2</th><td><span class="verdict passed"><span aria-hidden="true">✓</span> Now passed</span></td></tr>
+<tr><th scope="row">Astra, run 3</th><td><span class="verdict failed"><span aria-hidden="true">×</span> Still failed</span><span class="record-reason">Included a strategy score outside the task.</span></td></tr>
+</tbody>
+</table>
 </details>
 </figure>
 </header>
