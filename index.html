@@ -31,14 +31,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid #c76323; outline-offs
 .skip { position: absolute; left: 1rem; top: -6rem; background: white; padding: .7rem; z-index: 5; }
 .skip:focus { top: .5rem; }
 .masthead, footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-.masthead { min-height: 5.1rem; border-bottom: 1px solid var(--ink); }
+.masthead { padding-block: 1rem; border-bottom: 1px solid var(--ink); }
 .author { font: bold clamp(1.25rem, 2vw, 1.62rem)/1.2 var(--serif); letter-spacing: -.055em; color: var(--ink); text-decoration: none; }
-.masthead nav { display: flex; align-items: center; gap: clamp(.7rem, 2.7vw, 2.2rem); font-size: .9rem; }
-.masthead nav a, footer a { color: var(--ink); text-decoration: none; }
-.masthead nav a:hover, footer a:hover, .contents a:hover { text-decoration: underline; }
-.masthead nav .download { border: 1px solid #a9b6ae; padding: .55rem .85rem; border-radius: .22rem; }
+footer a { color: inherit; text-decoration: none; }
+footer a:hover { text-decoration: underline; }
 .hero { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(18rem, .92fr); gap: clamp(2rem, 5vw, 5.2rem); align-items: center; padding-block: clamp(3rem, 5.6vw, 5.5rem) clamp(3rem, 5vw, 4.7rem); }
-.kicker, .chart-kicker, .contents p { font: 650 .76rem/1.5 var(--mono); text-transform: uppercase; letter-spacing: .10em; }
+.kicker, .chart-kicker { font: 650 .76rem/1.5 var(--mono); text-transform: uppercase; letter-spacing: .10em; }
 .kicker { margin: 0 0 1.4rem; color: var(--teal); }
 .kicker span { padding: 0 .38em; opacity: .65; }
 h1, h2, p, figure { margin: 0; }
@@ -78,38 +76,29 @@ button { font: 550 .9rem/1.35 var(--sans); color: #ecf2e8; cursor: pointer; }
 .mini.pass { color: #bce0b7; }
 .mini.fail { color: #e6b8a9; }
 .legend a { margin-left: auto; color: inherit; }
-.reading { display: grid; grid-template-columns: minmax(11.5rem, 1fr) minmax(0, 43rem) minmax(0, .65fr); gap: clamp(1.8rem, 4vw, 4rem); align-items: start; border-top: 1px solid var(--line); padding-block: clamp(2.6rem, 4.5vw, 4.5rem); }
-.contents { position: sticky; top: 2rem; }
-.contents p { margin-bottom: .8rem; color: var(--muted); }
-.contents a { display: block; padding: .4rem 0; line-height: 1.35; font-size: .91rem; text-decoration: none; color: var(--ink); }
-.prose { min-width: 0; }
+.reading { border-top: 1px solid var(--line); padding-block: clamp(2rem, 4vw, 3.5rem); }
+.prose { max-width: 43rem; margin-inline: auto; }
 .prose h2 { font: 500 clamp(1.85rem, 3.4vw, 2.9rem)/1.08 var(--serif); letter-spacing: -.045em; text-wrap: balance; margin-bottom: 1.25rem; }
 .prose section + section { margin-top: 3.35rem; }
 .prose p { font: 400 clamp(1.12rem, 1.55vw, 1.29rem)/1.68 var(--serif); }
 .prose p + p { margin-top: 1.15rem; }
-.notes { border-top: 1px solid var(--line); padding-top: 2.6rem; }
-.notes ol { padding-left: 1.8rem; margin: 0; }
-.notes li { padding: .27rem 0 .27rem .3rem; line-height: 1.5; font-size: .99rem; }
-.notes li::marker { font: .83rem var(--mono); color: var(--muted); }
+.prose section.notes { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 1rem; color: var(--muted); }
+.prose .notes h2 { font: 600 .94rem/1.4 var(--sans); letter-spacing: normal; margin-bottom: .5rem; }
+.notes ol { columns: 2 17rem; column-gap: 1.5rem; padding: 0; margin: 0; }
+.notes li { break-inside: avoid; margin-left: 1.8rem; padding: .12rem 0; font: .84rem/1.45 var(--sans); }
+.notes li::marker { font-family: var(--mono); font-size: .75rem; }
+.notes a { color: inherit; text-decoration-color: var(--line); }
+.notes a:hover { color: var(--teal); text-decoration-color: currentColor; }
 .notes li:target { background: #e4eee3; }
-footer { border-top: 1px solid var(--ink); padding-block: 1.4rem 2rem; color: var(--muted); font-size: .9rem; }
-@media (max-width: 68rem) {
-  .reading { grid-template-columns: minmax(11rem, .36fr) minmax(0, 42rem); }
-}
+footer { flex-wrap: wrap; border-top: 1px solid var(--ink); padding-block: 1.4rem 2rem; color: var(--muted); font-size: .9rem; }
+footer nav { display: flex; flex-wrap: wrap; gap: 1rem; }
 @media (max-width: 52rem) {
   .hero { grid-template-columns: 1fr; gap: 2.1rem; }
   h1 { max-width: 15em; }
   .replay { max-width: 35rem; }
-  .reading { grid-template-columns: minmax(0, 1fr); }
-  .contents { position: static; border-bottom: 1px solid var(--line); padding-bottom: 1rem; }
-  .contents a { display: inline-block; margin-right: 1.1rem; }
-  .prose { max-width: 43rem; }
 }
 @media (max-width: 35rem) {
   .wrap { width: calc(100% - 2.25rem); }
-  .masthead { flex-wrap: wrap; row-gap: .65rem; padding: .95rem 0; }
-  .masthead nav { font-size: .83rem; }
-  .masthead nav .download { border: none; padding: .35rem 0; text-decoration: underline; }
   .hero { padding-block: 2.15rem; }
   h1 { font-size: clamp(2.6rem, 10.3vw, 3.55rem); }
   .dateline { margin-block: 1.2rem; }
@@ -117,7 +106,7 @@ footer { border-top: 1px solid var(--ink); padding-block: 1.4rem 2rem; color: va
 }
 @media print {
   .wrap { width: 100%; }
-  .masthead nav, .contents, .controls, .skip, footer, .legend { display: none !important; }
+  .controls, .skip, footer, .legend { display: none !important; }
   .hero, .reading { display: block; padding-block: 1.5rem; }
   h1 { font-size: 32pt; }
   .lead, .prose p { font-size: 11.5pt; }
@@ -132,7 +121,6 @@ footer { border-top: 1px solid var(--ink); padding-block: 1.4rem 2rem; color: va
 <a class="skip" href="#article">Skip to article</a>
 <header class="masthead wrap">
 <a class="author" href="#top" aria-label="Aaron Schneider, back to top">Aaron Schneider</a>
-<nav aria-label="Article resources"><a href="#sources">Source notes</a><a class="download" href="article.md" download>Download Markdown</a></nav>
 </header>
 <main>
 <article id="article" aria-labelledby="headline">
@@ -156,14 +144,6 @@ footer { border-top: 1px solid var(--ink); padding-block: 1.4rem 2rem; color: va
 </figure>
 </header>
 <div class="reading wrap">
-<nav class="contents" aria-label="In this article">
-<p>In this article</p>
-<a href="#selection">One row, four rulings</a>
-<a href="#judges">What the judges kept asking</a>
-<a href="#experiments">Two ways to regrade</a>
-<a href="#takeaway">Why keep failed submissions?</a>
-<a href="#sources">Source notes</a>
-</nav>
 <div class="prose">
 <section id="selection"><h2>One row, four rulings</h2><p>I co-authored the task with Dr. Ian Miller for Terminal-Bench-Science. We wanted to know whether a frontier AI agent could reconstruct part of a published meta-analysis on major depressive disorder and executive function. An agent had to read scientific papers, decide which measurements belonged in the analysis, and calculate an effect size for each comparison it included. The formulas were the easy part to specify. The word that kept us in review was <em>which</em>. <sup><a class="ref" href="#source-2" aria-label="Source 2">[2]</a></sup></p><p>Consider one result from a study by Katz and colleagues. Participants performed a Go/No-Go task, responding to some signals and withholding their response to others. The paper reported the percentage of hits. An agent could find that figure, copy it accurately, and calculate its effect size correctly. It still had to decide whether to put the row in its submission.</p><p>On November 4, including that row could make the submission fail. By November 5, leaving it out could make the submission fail. On November 6, the reviewer made it optional for the replay. In the version that merged, it was required again. The value printed in the paper had stayed put throughout. <sup><a class="ref" href="#source-3" aria-label="Source 3">[3]</a> <a class="ref" href="#source-4" aria-label="Source 4">[4]</a> <a class="ref" href="#source-5" aria-label="Source 5">[5]</a></sup></p></section>
 <section id="judges"><h2>What the judges kept asking</h2><p>A scoring program compared the submissions with the key. Afterward, LLM judges read the trials and assessed whether the task and its verifier had treated the agents fairly. Their objections changed as we revised the task. In August, a judge questioned how an agent could recover a private selection of outcomes when the papers offered many more. Some early objections exposed ordinary human errors. Ian acknowledged that the key included measures outside the intended scope and that a spreadsheet value had a misplaced decimal point. By November the judges were asking narrower questions. Why require a hit percentage from one paper but reject accuracy percentages from another? What in the published methodology would tell an agent to make that distinction? <sup><a class="ref" href="#source-6" aria-label="Source 6">[6]</a> <a class="ref" href="#source-7" aria-label="Source 7">[7]</a> <a class="ref" href="#source-8" aria-label="Source 8">[8]</a></sup></p><p>Ian had a substantive answer. The historical expert coding supported the distinctions, and a formal account of the selection rules largely reproduced them. Applying those rules across papers was part of the scientific work we wanted to test. The reviewers were asking a different question. Even if an expert could defend the preferred answer, did the evidence available to the agent give it enough reason to rule out the alternative? Both questions mattered because one disputed row could determine the score for an entire submission. <sup><a class="ref" href="#source-9" aria-label="Source 9">[9]</a> <a class="ref" href="#source-10" aria-label="Source 10">[10]</a></sup></p><p>The judges sometimes made one disagreement sound like several. Of 127 archived judge narratives, 116 gave the instructions a pass or fail for completeness. In 63, the judge said the instructions were incomplete. In 43 of those 63, it also marked the verifier as incorrect. A disputed row could support both findings. The instructions might leave two defensible choices open, while the verifier accepted only one. Counting the two red marks separately was appropriate for the rubric. Treating them as independent evidence of two defects would exaggerate the case. <sup><a class="ref" href="#source-8" aria-label="Source 8">[8]</a> <a class="ref" href="#source-11" aria-label="Source 11">[11]</a></sup></p></section>
@@ -186,7 +166,7 @@ footer { border-top: 1px solid var(--ink); padding-block: 1.4rem 2rem; color: va
 </div>
 </article>
 </main>
-<footer class="wrap"><span>Aaron Schneider</span><a href="#top">Back to top</a></footer>
+<footer class="wrap"><span>Aaron Schneider</span><nav aria-label="Article resources"><a href="article.md" download>Download Markdown</a><a href="#top">Back to top</a></nav></footer>
 <script>const controls = document.querySelector('.controls');
 const buttons = [...controls.querySelectorAll('button')];
 const trials = [...document.querySelectorAll('.trial')];
